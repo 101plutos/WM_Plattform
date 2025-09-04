@@ -1,0 +1,47 @@
+{
+  "name": "wm-platform-monorepo",
+  "version": "1.0.0",
+  "description": "Wealth Management Platform - Modular Microservices Architecture",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "services/*"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "lint": "npm run lint --workspaces",
+    "dev": "concurrently \"npm run dev --workspace=frontend\" \"npm run dev --workspaces --exclude=frontend\"",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "infra:plan": "cd infrastructure/terraform && terraform plan",
+    "infra:apply": "cd infrastructure/terraform && terraform apply",
+    "k8s:deploy": "kubectl apply -f infrastructure/kubernetes/"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "concurrently": "^7.6.0",
+    "typescript": "^5.0.0",
+    "eslint": "^8.0.0",
+    "prettier": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/101plutos/WM_Plattform.git"
+  },
+  "keywords": [
+    "wealth-management",
+    "microservices",
+    "fintech",
+    "ai-orchestration",
+    "cloud-native"
+  ],
+  "author": "WM_Platform Team",
+  "license": "UNLICENSED"
+}
